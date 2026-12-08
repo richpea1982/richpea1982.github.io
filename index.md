@@ -5,7 +5,19 @@ nav_order: 1
 lang: fr
 ---
 
+<div class="hero-card" markdown="1">
+<p class="hero-kicker">Administration systèmes et réseaux · Infrastructure as Code</p>
+
 # Richard Pearsall — administration systèmes et réseaux
+
+<p class="hero-lead">Reconversion TSSR (L'IDEM Le Soler, fin janvier 2027) — disponible à partir de février 2027. Homelab utilisé comme terrain d'entraînement quotidien : Infrastructure as Code, virtualisation, Kubernetes et sécurisation sous contraintes matérielles réelles.</p>
+
+<div class="hero-actions">
+  <a class="chip-link" href="/infrastructure.html">Voir l'infrastructure</a>
+  <a class="chip-link" href="/iac-automation.html">IaC &amp; automatisation</a>
+  <a class="chip-link" href="/portfolio-tests-and-verification.html">Reprise après sinistre</a>
+</div>
+</div>
 
 Après une vingtaine d'années dans la restauration puis la plomberie, j'ai engagé une reconversion vers les systèmes et réseaux. Je suis actuellement en formation **TSSR (Technicien Supérieur Systèmes et Réseaux)** à L'IDEM Le Soler, avec une fin prévue en janvier 2027, et je suis disponible à partir de février 2027.
 

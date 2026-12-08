@@ -539,3 +539,39 @@ img, svg {
     font-size: 19px;
   }
 }
+
+/* ============================
+   HERO CARD (home)
+   ============================ */
+.hero-card {
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(32, 39, 49, 0.95));
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-amber);
+  border-radius: 10px;
+  padding: 22px 22px 18px;
+  margin: 0 0 28px;
+}
+.hero-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+.hero-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--text-body);
+  max-width: 62ch;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hero-card .chip-link {
+  text-decoration: none !important;
+}
