@@ -9,8 +9,8 @@ layout: null
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <title>{{ page.title }} — {{ site.title }}</title>
 
-  <!-- Favicon / personal mark -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23181d24'/%3E%3Cpath d='M7 10l5 6-5 6' stroke='%23f59e0b' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M16 22V10h5.5a3.5 3.5 0 0 1 0 7H16' stroke='%237dd3fc' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <!-- Favicon / personal mark: shell prompt >_RP -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23181d24'/%3E%3Cpath%20d='M6%207.5l4.5%204.5L6%2016.5'%20stroke='%23f59e0b'%20stroke-width='2.4'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'/%3E%3Cpath%20d='M12.5%2016.5H18.5'%20stroke='%23f59e0b'%20stroke-width='2.4'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M7%2027V20.5h3.8a2.1%202.1%200%200%201%200%204.2H7'%20stroke='%237dd3fc'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'/%3E%3Cpath%20d='M10.8%2024.7%2013.2%2027'%20stroke='%237dd3fc'%20stroke-width='1.9'%20stroke-linecap='round'%20fill='none'/%3E%3Cpath%20d='M17%2027V20.5h3.8a2.1%202.1%200%200%201%200%204.2H17'%20stroke='%237dd3fc'%20stroke-width='1.9'%20stroke-linecap='round'%20stroke-linejoin='round'%20fill='none'/%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -24,10 +24,15 @@ layout: null
 
   <aside class="sidebar">
     <a href="{{ '/' | relative_url }}" class="brand-lockup" aria-label="Accueil">
-      <svg class="brand-mark" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true" focusable="false">
+      <svg class="brand-mark" viewBox="0 0 36 36" width="38" height="38" aria-hidden="true" focusable="false">
         <rect x="1" y="1" width="34" height="34" rx="8" fill="#181d24" stroke="#334155" stroke-width="1.5"/>
-        <path d="M8 12l5.5 6L8 24" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path d="M18 24V12h5.5a3.75 3.75 0 0 1 0 7.5H18" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <!-- >_ prompt (orange) -->
+        <path d="M7 8.5l4.5 4.5L7 17.5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M13.5 17.5H19.5" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- RP initials (blue) -->
+        <path d="M8 29V22h4.2a2.3 2.3 0 0 1 0 4.6H8" stroke="#7dd3fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M12.2 26.6 15 29" stroke="#7dd3fc" stroke-width="2.1" stroke-linecap="round" fill="none"/>
+        <path d="M19 29V22h4.2a2.3 2.3 0 0 1 0 4.6H19" stroke="#7dd3fc" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
       </svg>
       <div class="brand-text">
         <span class="brand-name">R. PEARSALL</span>
@@ -61,8 +66,6 @@ layout: null
         </div>
 
         <div class="profile-links">
-          <a href="https://github.com/richpea1982/infra-homelab" class="chip-link">GitHub</a>
-          <a href="https://www.linkedin.com/in/richard-pearsall-960392388" class="chip-link">LinkedIn</a>
           <a href="mailto:rpearsall1982@gmail.com" class="chip-link">Courriel</a>
         </div>
       </header>
