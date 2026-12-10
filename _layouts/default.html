@@ -86,7 +86,18 @@ layout: null
       div.textContent = code.textContent;
       pre.replaceWith(div);
     });
-    mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#1f2937',
+        primaryTextColor: '#e5e7eb',
+        primaryBorderColor: '#6b7280',
+        lineColor: '#9ca3af',
+        secondaryColor: '#111827',
+        tertiaryColor: '#0f172a'
+      }
+    });
   </script>
 </body>
 </html>
