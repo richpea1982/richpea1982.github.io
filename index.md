@@ -37,7 +37,7 @@ Mon homelab me sert de terrain d'entraînement quotidien. J'y pratique l'Infrast
 ## Architecture en résumé
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph mgmt [Plan de gestion]
     FW[OPNsense]
     PBS[Proxmox Backup Server]

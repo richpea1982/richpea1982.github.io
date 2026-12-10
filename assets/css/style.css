@@ -207,6 +207,18 @@ img, svg {
   min-width: 0;
 }
 
+/* Mermaid diagrams */
+.mermaid {
+  margin: 1.5rem 0;
+  overflow-x: auto;
+}
+.mermaid svg {
+  min-width: 520px;
+  max-width: 100%;
+  height: auto;
+  font-size: 16px !important;
+}
+
 /* ============================
    PROFILE HEADER
    ============================ */
