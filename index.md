@@ -49,20 +49,20 @@ Mon homelab me sert de terrain d'entraînement quotidien. J'y pratique l'Infrast
 ### Réseau et exposition
 
 - Segmentation en VLAN : gestion, services, média, DMZ et environnement de test.
-- Publication via des tunnels Cloudflare sortants ; accès d'administration par un VPN WireGuard ou Tailscale.
+- Publication via des tunnels Cloudflare sortants (plusieurs sites web publiés depuis des machines dédiées, isolées en VLAN dans la DMZ) ; accès d'administration par un VPN WireGuard ou Tailscale.
 
 ### Kubernetes
 
 - Cluster K3s à trois nœuds avec etcd embarqué et une adresse IP virtuelle pour l'API.
 - Bootstrap et configuration du socle par Ansible, puis déploiements applicatifs en GitOps via ArgoCD.
-- La redondance concerne le plan de contrôle ; les charges de travail ne sont pas toutes répliquées et reposent encore partiellement sur la sauvegarde et la restauration.
+- Le déploiement K3s est terminé pour le périmètre défini ; la redondance porte sur le plan de contrôle, tandis que la résilience des charges dépend du stockage (Ceph/NFS) et des sauvegardes (voir la page Reprise après sinistre).
 
-## État d'avancement (novembre 2026)
+## État d'avancement actuel
 
 - Proxmox, Ceph, NAS et segmentation réseau : en usage quotidien.
-- Provisioning Terraform, configuration Ansible et orchestration Semaphore : opérationnels.
-- Cluster K3s : plan de contrôle redondé, GitOps en place pour les applications principales.
-- Généralisation du GitOps et migration des derniers services vers K3s : en cours.
+- Provisionnement Terraform, configuration Ansible et orchestration Semaphore : opérationnels.
+- Cluster K3s : déploiement terminé pour le périmètre défini (plan de contrôle redondé à trois nœuds, etcd embarqué, adresse API virtuelle), socle configuré par Ansible.
+- Déploiements applicatifs : pilotés en GitOps via ArgoCD sur le périmètre migré vers le cluster.
 
 ## Méthode de travail
 

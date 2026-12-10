@@ -53,15 +53,15 @@ Les trois nœuds forment le plan de contrôle avec etcd embarqué. Une adresse I
 - Plan de gestion isolé du cluster de calcul.
 - Aucune modification manuelle durable : tout repasse par Git.
 
-## État d'avancement (novembre 2026)
+## État d'avancement actuel
 
 | Étape | État |
 | --- | --- |
 | Terraform (VMs et LXC) | Opérationnel |
 | Ansible (système, NAS, bootstrap K3s) | Opérationnel |
 | Semaphore (orchestration) | Opérationnel |
-| ArgoCD et GitOps | En place, généralisation en cours |
-| Migration complète des services vers K3s | Progressive |
+| ArgoCD et GitOps | En place (déploiements applicatifs pilotés par GitOps) |
+| Migration des services ciblés vers K3s | Terminée (périmètre défini du homelab) |
 
 ## Pages liées
 

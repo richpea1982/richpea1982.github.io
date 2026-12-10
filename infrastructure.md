@@ -35,7 +35,7 @@ La publication publique passe par des tunnels Cloudflare sortants : aucun servic
 
 | Type | Nombre | Emplacement | Note |
 | --- | --- | --- | --- |
-| Nœuds K3s | 3 | Cluster Proxmox, disques locaux | etcd embarqué et adresse API virtuelle. Les disques système restent locaux pour limiter la latence d'etcd. |
+| Nœuds K3s | 3 | Cluster Proxmox, disques locaux | etcd embarqué et adresse API virtuelle. Les disques système restent locaux pour limiter la latence d'etcd. Déploiement K3s terminé pour le périmètre défini ; la résilience des charges dépend du stockage sous-jacent (Ceph/NFS) et des procédures de sauvegarde/restauration. |
 | VMs WordPress | 3 | Stockage Ceph | Le stockage Ceph permet la migration entre hyperviseurs et le redémarrage automatique. |
 | Conteneurs LXC média | 1 | Cluster Proxmox, données sur NFS | Accès GPU direct et bibliothèques volumineuses laissées hors de Ceph. |
 
@@ -51,7 +51,7 @@ La publication publique passe par des tunnels Cloudflare sortants : aucun servic
 
 ## Limites assumées
 
-La redondance du plan de contrôle K3s ne rend pas toutes les charges de travail redondantes. Les services stateful restent dépendants de Ceph et de sauvegardes ; une restauration complète a été observée une fois, mais certains cheminements manuels restent à automatiser. Ces limites sont documentées dans la page consacrée à la reprise après sinistre.
+La redondance du plan de contrôle K3s ne rend pas automatiquement toutes les charges redondantes. Les services stateful dépendent de Ceph et de sauvegardes ; une restauration complète a été menée à l’issue d’un incident (documentée). Des axes d’amélioration identifiés (automatisation de certaines étapes de restauration et de nettoyage, exercices planifiés) restent documentés dans la page Reprise après sinistre.
 
 ## Pages liées
 
