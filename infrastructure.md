@@ -31,13 +31,13 @@ Le plan de gestion est isolé du cluster de calcul pour éviter les dépendances
 
 La publication publique passe par des tunnels Cloudflare sortants : aucun service n'est exposé par ouverture de port entrant. L'accès d'administration passe par un réseau privé virtuel (WireGuard ou Tailscale).
 
-## Charges de travail
+## Charges de travail (exemples)
 
-| Type | Nombre | Emplacement | Note |
-| --- | --- | --- | --- |
-| Nœuds K3s | 3 | Cluster Proxmox, disques locaux | etcd embarqué et adresse API virtuelle. Les disques système restent locaux pour limiter la latence d'etcd. Déploiement K3s terminé pour le périmètre défini ; la résilience des charges dépend du stockage sous-jacent (Ceph/NFS) et des procédures de sauvegarde/restauration. |
-| VMs WordPress | 3 | Stockage Ceph | Le stockage Ceph permet la migration entre hyperviseurs et le redémarrage automatique. |
-| Conteneurs LXC média | 1 | Cluster Proxmox, données sur NFS | Accès GPU direct et bibliothèques volumineuses laissées hors de Ceph. |
+| Type | Emplacement | Note |
+| --- | --- | --- |
+| Nœuds K3s (trois) | Cluster Proxmox, disques locaux | etcd embarqué et adresse API virtuelle ; disques système locaux pour limiter la latence. Déploiement terminé pour le périmètre retenu ; résilience des charges selon stockage (Ceph/NFS) et sauvegardes/restaurations. |
+| Machines virtuelles publiées (hors K3s) | Selon rôle | Trois sites web publiés séparément : un **WordPress**, un **MariaDB/PHP**, et ce **site de documentation** ; exposition via tunnels Cloudflare sortants dédiés, isolés en VLAN dans la DMZ. |
+| Conteneurs LXC ciblés (dont média) | Cluster Proxmox, données sur NFS le cas échéant | Intégrations matérielles spécifiques (ex. accès GPU) et données volumineuses laissées hors Ceph lorsque pertinent. |
 
 ## Choix techniques et arbitrages
 
@@ -51,7 +51,7 @@ La publication publique passe par des tunnels Cloudflare sortants : aucun servic
 
 ## Limites assumées
 
-La redondance du plan de contrôle K3s ne rend pas automatiquement toutes les charges redondantes. Les services stateful dépendent de Ceph et de sauvegardes ; une restauration complète a été menée à l’issue d’un incident (documentée). Des axes d’amélioration identifiés (automatisation de certaines étapes de restauration et de nettoyage, exercices planifiés) restent documentés dans la page Reprise après sinistre.
+La redondance du plan de contrôle K3s ne rend pas automatiquement toutes les charges redondantes. Les services stateful dépendent de Ceph et de sauvegardes ; des exercices de restauration ont été menés (dont la restauration après incident documentée). Des améliorations restent en cours d’identification (automatisation de certaines étapes, exercices planifiés plus complets), détaillées dans la page Reprise après sinistre.
 
 ## Pages liées
 
@@ -59,3 +59,4 @@ La redondance du plan de contrôle K3s ne rend pas automatiquement toutes les ch
 - [IaC et automatisation →](/iac-automation.html)
 - [Reprise après sinistre →](/portfolio-tests-and-verification.html)
 - [Projet Groupemen →](/groupemen.html)
+- [Base de connaissances (BDC)](https://bdc.pearsalls.fr) — documentation détaillée sur le site BDC.

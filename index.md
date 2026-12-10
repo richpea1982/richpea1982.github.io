@@ -36,33 +36,66 @@ Mon homelab me sert de terrain d'entraînement quotidien. J'y pratique l'Infrast
 
 ## Architecture en résumé
 
+```mermaid
+flowchart LR
+  subgraph mgmt [Plan de gestion]
+    FW[OPNsense]
+    PBS[Proxmox Backup Server]
+    AUTO[Semaphore / Ansible]
+  end
+  subgraph storage [Stockage]
+    NAS[NAS Debian / ZFS / S3 / NFS]
+  end
+  subgraph compute [Plan de calcul]
+    PVE[3x Proxmox + Ceph]
+    K3S[Cluster K3s]
+    LXC[LXC média]
+  end
+  subgraph dmz [DMZ / publication]
+    T1[Tunnel Cloudflare]
+    T2[Tunnel Cloudflare]
+    T3[Tunnel Cloudflare]
+  end
+  mgmt --> compute
+  NAS --> compute
+  compute --> dmz
+```
+
 ### Plan de gestion, isolé du cluster de calcul
 
 - Pare-feu et routage (OPNsense), sauvegardes (Proxmox Backup Server), automatisation (Semaphore et Ansible) sur une machine dédiée.
-- NAS bare-metal : Debian, ZFS en RAID-Z2 (six disques d'un téraoctet), stockage objet compatible S3 et partages NFS.
+- NAS bare-metal : Debian, ZFS en RAID-Z2 (six disques d’un téraoctet), stockage objet compatible S3 et partages NFS.
 
 ### Plan de calcul
 
 - Trois hyperviseurs Proxmox en cluster avec stockage Ceph.
-- VMs WordPress publiques, nœuds du cluster K3s et conteneurs LXC média.
+- Cluster K3s et charges associées sur ce socle ; certains services publiés restent hors K3s (voir ci-dessous).
+- Conteneurs LXC pour des usages ciblés (dont média) selon les besoins matériels.
 
 ### Réseau et exposition
 
 - Segmentation en VLAN : gestion, services, média, DMZ et environnement de test.
-- Publication via des tunnels Cloudflare sortants (plusieurs sites web publiés depuis des machines dédiées, isolées en VLAN dans la DMZ) ; accès d'administration par un VPN WireGuard ou Tailscale.
+- Publication via des tunnels Cloudflare sortants (plusieurs sites web publiés depuis des machines dédiées, isolées en VLAN dans la DMZ) ; accès d’administration par un VPN WireGuard ou Tailscale.
 
 ### Kubernetes
 
-- Cluster K3s à trois nœuds avec etcd embarqué et une adresse IP virtuelle pour l'API.
+- Cluster K3s à trois nœuds avec etcd embarqué et une adresse IP virtuelle pour l’API.
 - Bootstrap et configuration du socle par Ansible, puis déploiements applicatifs en GitOps via ArgoCD.
-- Le déploiement K3s est terminé pour le périmètre défini ; la redondance porte sur le plan de contrôle, tandis que la résilience des charges dépend du stockage (Ceph/NFS) et des sauvegardes (voir la page Reprise après sinistre).
+- Périmètre déployé sur K3s (exemples de charges et problèmes traités) :
+  - **Gestion de mots de passe** : Vaultwarden + PostgreSQL — base sur Ceph RBD, sauvegardes cohérentes (dump nocturne) et restauration testée.
+  - **Médias** : Jellyfin, Photoprism — intégration matérielle adaptée (accès GPU en conteneur LXC) et bibliothèques sur NFS.
+  - **Fichiers** : Seafile — architecture en plusieurs composants derrière un reverse proxy, stockage sur NFS.
+  - **Supervision** : Prometheus, Grafana, Alertmanager — ajout de sondes applicatives suite à un incident passé inaperçu.
+  - **Sécurité** : CrowdSec, Traefik — filtrage en mode strict, incident de verrouillage documenté et corrigé.
+  - **ITSM** : GLPI — suivi d’incidents et inventaire par agent.
+- Hors cluster K3s (volontairement) : trois sites web publiés séparément — un site **WordPress**, un site **MariaDB/PHP**, et ce **site de documentation**. La redondance porte sur le plan de contrôle K3s ; la résilience des charges dépend du stockage (Ceph/NFS) et des sauvegardes (voir la page Reprise après sinistre).
 
 ## État d'avancement actuel
 
 - Proxmox, Ceph, NAS et segmentation réseau : en usage quotidien.
 - Provisionnement Terraform, configuration Ansible et orchestration Semaphore : opérationnels.
-- Cluster K3s : déploiement terminé pour le périmètre défini (plan de contrôle redondé à trois nœuds, etcd embarqué, adresse API virtuelle), socle configuré par Ansible.
-- Déploiements applicatifs : pilotés en GitOps via ArgoCD sur le périmètre migré vers le cluster.
+- Cluster K3s : déploiement terminé pour le périmètre retenu (plan de contrôle redondé à trois nœuds, etcd embarqué, adresse API virtuelle), socle configuré par Ansible.
+- Déploiements applicatifs pilotés en GitOps via ArgoCD sur ce périmètre.
 
 ## Méthode de travail
 
@@ -77,3 +110,4 @@ Mon homelab me sert de terrain d'entraînement quotidien. J'y pratique l'Infrast
 - [IaC et automatisation](/iac-automation.html)
 - [Reprise après sinistre : reconstruction du cluster et restauration etcd](/portfolio-tests-and-verification.html)
 - [Projet Groupemen : environnement Windows de pré-production](/groupemen.html)
+- [Base de connaissances (BDC)](https://bdc.pearsalls.fr) — l’ensemble de la documentation détaillée est disponible sur le site BDC.

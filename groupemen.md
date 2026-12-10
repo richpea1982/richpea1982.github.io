@@ -11,7 +11,11 @@ Dans le cadre d’un stage d’administration systèmes et réseaux, j’ai con�
 
 ## Vue d’ensemble
 
-L’environnement repose sur un domaine Active Directory dédié, des services d’annuaire et de distribution de correctifs, ainsi que sur un ensemble de postes de travail distants utilisés pour les essais. L’ensemble est isolé du réseau de production et vise à reproduire, de façon maîtrisée, les conditions d’un modèle d’identité d’entreprise.
+L’environnement repose sur un domaine **Active Directory** dédié (services d’annuaire et de noms, notamment **AD DS** et **DNS**), une infrastructure de confiance avec une **autorité de certification** interne (**AD CS**) pour les certificats, et une distribution de correctifs via **WSUS**. Les utilisateurs et postes de travail distants sont gérés dans ce périmètre à l’aide des mécanismes usuels de **stratégies de groupe (GPO)** et de durcissement associés. L’orchestration et l’automatisation s’appuient sur **Ansible** et **Semaphore** ; le suivi et la gestion des demandes passent par **GLPI**. L’ensemble est isolé du réseau de production afin de reproduire de façon maîtrisée un modèle d’identité d’entreprise.
+
+## Résultat concret
+
+Auparavant, un grand nombre de serveurs étaient difficiles à maintenir à jour et un serveur est devenu irréparable après une mise à jour mal appliquée. Le rôle développé vérifie l’état de l’ensemble des serveurs et signale les interventions nécessaires avant l’installation de nouvelles mises à jour ; l’installation échoue si les serveurs ne passent pas un contrôle de préparation rigoureux, ce qui protège contre un état dégradé. Le rôle peut être exécuté de façon planifiée en dehors des heures de travail afin de ne pas perturber l’usage quotidien.
 
 ## Choix de conception (principes)
 
@@ -24,10 +28,6 @@ L’environnement repose sur un domaine Active Directory dédié, des services d
 ## Périmètre réseau (simplifié)
 
 Les flux sont limités au nécessaire entre l’annuaire, les services de gestion et les postes de test, au sein d’un périmètre isolé. Les détails de protocoles et d’adressage ne sont pas publiés.
-
-## Automatisation du correctif
-
-J’ai mis en place une automatisation (Ansible) du cycle de correctifs pour un parc de postes distants répartis sur plusieurs hôtes et sites (effectif non détaillé publiquement) : contrôles préalables, exécution encadrée et distinction claire entre une phase de validation et une diffusion contrôlée en production du périmètre. Un mécanisme de vérification de cohérence entre ce qui est validé et ce qui est diffusé permet d’éviter de confondre correctif testé et correctif déployé.
 
 ## Validation (extraits)
 
@@ -48,3 +48,4 @@ J’ai mis en place une automatisation (Ansible) du cycle de correctifs pour un 
 
 - [← Accueil](/)
 - [IaC et automatisation →](/iac-automation.html)
+- [Base de connaissances (BDC)](https://bdc.pearsalls.fr) — documentation détaillée disponible sur le site BDC.

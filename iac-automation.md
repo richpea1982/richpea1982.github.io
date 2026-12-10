@@ -61,7 +61,7 @@ Les trois nœuds forment le plan de contrôle avec etcd embarqué. Une adresse I
 | Ansible (système, NAS, bootstrap K3s) | Opérationnel |
 | Semaphore (orchestration) | Opérationnel |
 | ArgoCD et GitOps | En place (déploiements applicatifs pilotés par GitOps) |
-| Migration des services ciblés vers K3s | Terminée (périmètre défini du homelab) |
+| Migration des services ciblés vers K3s | Terminée (périmètre retenu du homelab) |
 
 ## Pages liées
 
@@ -69,3 +69,4 @@ Les trois nœuds forment le plan de contrôle avec etcd embarqué. Une adresse I
 - [Accueil](/)
 - [Reprise après sinistre →](/portfolio-tests-and-verification.html)
 - [Projet Groupemen →](/groupemen.html)
+- [Base de connaissances (BDC)](https://bdc.pearsalls.fr) — documentation détaillée sur le site BDC.
