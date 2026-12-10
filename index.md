@@ -83,12 +83,12 @@ flowchart LR
 - Bootstrap et configuration du socle par Ansible, puis déploiements applicatifs en GitOps via ArgoCD.
 - Périmètre déployé sur K3s (exemples de charges et problèmes traités) :
   - **Gestion de mots de passe** : Vaultwarden + PostgreSQL — base sur Ceph RBD, sauvegardes cohérentes (dump nocturne) et restauration testée.
-  - **Médias** : Jellyfin, Photoprism — intégration matérielle adaptée (accès GPU en conteneur LXC) et bibliothèques sur NFS.
+  - **Médias** : Photoprism — bibliothèques et données sur NFS.
   - **Fichiers** : Seafile — architecture en plusieurs composants derrière un reverse proxy, stockage sur NFS.
   - **Supervision** : Prometheus, Grafana, Alertmanager — ajout de sondes applicatives suite à un incident passé inaperçu.
   - **Sécurité** : CrowdSec, Traefik — filtrage en mode strict, incident de verrouillage documenté et corrigé.
   - **ITSM** : GLPI — suivi d’incidents et inventaire par agent.
-- Hors cluster K3s (volontairement) : trois sites web publiés séparément — un site **WordPress**, un site **MariaDB/PHP**, et ce **site de documentation**. La redondance porte sur le plan de contrôle K3s ; la résilience des charges dépend du stockage (Ceph/NFS) et des sauvegardes (voir la page Reprise après sinistre).
+- Hors cluster K3s (volontairement) : **Jellyfin** en conteneur LXC avec accès GPU et bibliothèques sur NFS ; trois sites web publiés séparément — un site **WordPress**, un site **MariaDB/PHP**, et ce **site de documentation**. La redondance porte sur le plan de contrôle K3s ; la résilience des charges dépend du stockage (Ceph/NFS) et des sauvegardes (voir la page Reprise après sinistre).
 
 ## État d'avancement actuel
 
